@@ -59,6 +59,9 @@ for pid in wanted:
     else:
         row.update({"profile": d.get("profile", "pixel_6"), "api": d.get("android_api", 34),
                     "font_scale": str(d.get("font_scale", 1.0)), "device": d.get("name", "Pixel 6, Android 14"),
-                    "network": network})
+                    "network": network,
+                    # deny_permissions: install without -g, so the app's permission prompts appear
+                    "grant_permissions": "false" if d.get("deny_permissions") else "true",
+                    "max_turns": str(int(p.get("max_turns", 400)))})
     rows.append(row)
 print(f"{platform}=" + json.dumps(rows, ensure_ascii=False))

@@ -28,7 +28,20 @@ export APP_ID
 # named `x; id` would run `id` on the emulator, as root when `adb root` ran above.
 # scripts/device_state.py already refuses such a value; the same rule applies here.
 case "$APP_ID" in ""|*[!A-Za-z0-9._-]*) echo "::error::invalid app id from the APK or app_id: refusing to pass it to adb"; exit 1 ;; esac
-adb install -r -g app.apk || adb install -r app.apk
+# -g grants every runtime permission at install. A persona with deny_permissions
+# (GRANT_PERMISSIONS=false) gets the app's own permission prompts instead.
+if [ "${GRANT_PERMISSIONS:-true}" = false ]; then
+  adb install -r app.apk
+else
+  adb install -r -g app.apk || adb install -r app.apk
+fi
+# This tester's own login (secrets): into a file the agent may not read, then out of the
+# environment, so no command of the agent can expand them. scripts/android/login.py types them.
+LOGIN_FILE="${RUNNER_TEMP:-/tmp}/login-$PERSONA.env"
+( umask 077; printf 'LOGIN_EMAIL=%s\nLOGIN_PASSWORD=%s\n' "${LOGIN_EMAIL:-}" "${LOGIN_PASSWORD:-}" > "$LOGIN_FILE" )
+export LOGIN_FILE
+trap 'rm -f "$LOGIN_FILE"' EXIT
+unset LOGIN_EMAIL LOGIN_PASSWORD
 adb shell settings put system font_scale "${FONT_SCALE:-1.0}"
 [ "${THEME:-light}" = dark ] && adb shell cmd uimode night yes
 # High contrast text and color blindness filter. Animations are already off on every emulator (disable-animations in the workflow).
@@ -118,7 +131,7 @@ export ECR_REAL_ADB
 # The app under test writes the text this agent reads, so a tool grant is a trust boundary.
 # Read is the files the briefs name (not the workspace: .git/config holds a token), writes stay
 # in results/. No `cat`: Read covers the same files.
-ALLOWED="Bash(adb:*),Bash(python3 scripts/android/screen.py:*),Bash(python3 scripts/android/type.py:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(AGENT_BRIEF.md),Read(briefs/**),Read(personas.json),Read(bug_report.md),Read(results/**),Write(./results/**),Edit(./results/**)"
+ALLOWED="Bash(adb:*),Bash(python3 scripts/android/screen.py:*),Bash(python3 scripts/android/type.py:*),Bash(python3 scripts/android/login.py:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(AGENT_BRIEF.md),Read(briefs/**),Read(personas.json),Read(bug_report.md),Read(results/**),Write(./results/**),Edit(./results/**)"
 SETTINGS="Device: ${DEVICE}, font scale x${FONT_SCALE:-1.0}, theme ${THEME:-light}${A11Y}, language $LOCALE."
 CODE=0
 # The map maker's agent, for the forms the robot could not pass: map_agent <model> <folder>
@@ -167,9 +180,10 @@ case "${MAP:-none}" in
     export ECR_ACTION_LOG
     : > "$ECR_ACTION_LOG"
     PATH="$PWD/scripts/android/shim:$PATH" claude -p "Read $BRIEF and personas.json, then do the mission until the final report. PERSONA=$PERSONA PLATFORM=android APP_ID=$APP_ID. $SETTINGS Report anything that does not fit this screen (cut text, off-screen buttons, broken layout)." \
-      --model "${MODEL:-sonnet}" --max-turns 400 --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" \
+      --model "${MODEL:-sonnet}" --max-turns "${MAX_TURNS:-400}" --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" \
       > results/agent-output.json 2> results/agent-errors.txt
     CODE=$?
+    rm -f "$LOGIN_FILE"
     python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt "$PERSONA" || true
     python3 scripts/ecr_trace.py "results/$PERSONA" --persona "$PERSONA" --app-id "$APP_ID" --agent-output results/agent-output.json || true   # never fails the run
     # When traces are kept for this persona and app (traces/<app>/<persona>/): did the agent reach their last screen?

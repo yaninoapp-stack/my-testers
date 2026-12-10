@@ -163,6 +163,10 @@ jobs:
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
+          # Yanino: the Expo build reads these at bundle time. Secrets only, never inputs or files.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_LIVEKIT_URL: ${{ secrets.EXPO_PUBLIC_LIVEKIT_URL }}
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
       - name: What was built
@@ -246,7 +250,7 @@ jobs:
   android:
     needs: [plan, build-android]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240   # Yanino: full-app tests (max_turns 700) run longer than the 400-turn default
     strategy:
       fail-fast: false
       max-parallel: 10   # model usage: see "Costs and limits" in the README
@@ -353,6 +357,11 @@ jobs:
           APP_SOURCE: ${{ inputs.source_repo || github.repository }}
           APP_REF: ${{ inputs.ref }}
           APP_COMMIT: ${{ needs.build-android.outputs.app_commit }}
+          # Each tester gets only its own test account (secrets YANINO1_EMAIL ... YANINO3_PASSWORD)
+          LOGIN_EMAIL: ${{ matrix.persona == 'yanino1' && secrets.YANINO1_EMAIL || matrix.persona == 'yanino2' && secrets.YANINO2_EMAIL || matrix.persona == 'yanino3' && secrets.YANINO3_EMAIL || '' }}
+          LOGIN_PASSWORD: ${{ matrix.persona == 'yanino1' && secrets.YANINO1_PASSWORD || matrix.persona == 'yanino2' && secrets.YANINO2_PASSWORD || matrix.persona == 'yanino3' && secrets.YANINO3_PASSWORD || '' }}
+          GRANT_PERMISSIONS: ${{ matrix.grant_permissions }}
+          MAX_TURNS: ${{ matrix.max_turns }}
         with:
           api-level: ${{ matrix.api }}
           target: google_apis

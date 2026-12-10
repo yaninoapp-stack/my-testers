@@ -214,5 +214,35 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "yanino1",
+    "platform": "android",
+    "profile": "Tester 1 (Yanino): Zuschauen und Geld. Normales Handy, Dunkelmodus, liest Türkisch. Konto hat ein Profil und ca. 1.000 Yakut.",
+    "goal": "Tester 1 im AGENT_BRIEF.md: Keşfet, Yayın ansehen, Hediye senden (max. ca. 500 Yakut), Cüzdan, VIP/SVIP ansehen, Sıralamalar, Etkinlikler, Klipler, Offline-Test.",
+    "locale": "tr-TR",
+    "geo": [41.0082, 28.9784],
+    "max_turns": 700,
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "yanino2",
+    "platform": "android",
+    "profile": "Tester 2 (Yanino): Soziales. Großes Handy, liest Englisch, lehnt beim ersten Mal jede Berechtigung ab (Mitteilungen, Standort, Kamera, Mikrofon). Konto hat ein Profil.",
+    "goal": "Tester 2 im AGENT_BRIEF.md: Tester 1 folgen, Mesajlar, Gruppe, Aile, Davet et kazan, Bildirimler, Şikayet/Engelle nur gegen Tester 1, Berechtigungen.",
+    "locale": "en-US",
+    "geo": [52.52, 13.405],
+    "max_turns": 700,
+    "device": {"name": "Pixel 7 Pro, Android 14, denies permissions", "profile": "pixel_7_pro", "android_api": 34, "font_scale": 1.0, "theme": "light", "deny_permissions": true}
+  },
+  {
+    "id": "yanino3",
+    "platform": "android",
+    "profile": "Tester 3 (Yanino): Registrierung, Profil und Einstellungen. Kleines Handy, große Schrift, liest Deutsch. Konto hat noch KEIN Profil.",
+    "goal": "Tester 3 im AGENT_BRIEF.md: Registrierung (Onboarding) mit Sprachwechsel, Profil bearbeiten, alle Ayarlar, Ben-Menü, Abmelden und wieder anmelden.",
+    "locale": "de-DE",
+    "geo": [48.1351, 11.582],
+    "max_turns": 700,
+    "device": {"name": "Small phone, Android 11, large text", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
   }
 ]
