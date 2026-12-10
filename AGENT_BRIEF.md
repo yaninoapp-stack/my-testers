@@ -45,7 +45,9 @@ Versuchen nicht, ist das ein Blocker: Bericht schreiben und aufhören.
 
 Namen der Testkonten (öffentliche Benutzernamen, keine Zugangsdaten):
 - Mein eigenes Konto, dessen Yayın während des Tests läuft: Anzeigename `Mirza`, ID `Mirza13.10.54`.
-  Es läuft nur dieser eine Test-Yayın. Siehst du beim Wischen einen anderen Yayın: nichts tun, sofort zurück.
+  Es läuft nur dieser eine Test-Yayın. Es gibt ZWEI Konten mit dem Anzeigenamen "Mirza": der richtige Yayın ist der,
+  dessen Yayıncı die ID `Mirza13.10.54` hat (in der Profilkarte prüfen). Siehst du beim Wischen einen anderen Yayın:
+  nichts tun, sofort zurück. Findest du ihn in Keşfet nicht: Takip > Önerilen yayıncılar und Suche nach `Mirza13.10.54`.
 - Tester 1: Benutzername `testuser`
 - Tester 2: Benutzername `testuser1`
 - Tester 3: wählt in der Registrierung einen Benutzernamen, der mit `yaninotest3` beginnt
@@ -86,7 +88,9 @@ Dazu: App-Daten nie löschen, App nie neu installieren.
 
 ## 6. Dein Testplan
 
-### Tester 1 (yanino1): Zuschauen und Geld. Türkisch, normales Handy, Dunkelmodus. Konto hat Profil und ca. 1.000 Yakut.
+### Tester 1 (yanino1): Zuschauen und Geld. Türkisch, normales Handy, Dunkelmodus. Konto hat Profil und ca. 2.650 Yakut.
+REIHENFOLGE in diesem Lauf: Der Yayın läuft nur kurz. Erst Regel 3.5, dann Cüzdan-Ausgangswert, dann SOFORT in den Yayın
+(Yayın, Hediye, Kombo, Cüzdan-Prüfung, Küçük pencere). Erst danach der Rest des Plans.
 - Zuerst Regel 3.5 (Kullanım verisi paylaş aus).
 - Cüzdan ansehen und Kontostand notieren (Screenshot). Das ist der Ausgangswert.
 - Keşfet: alle Reiter durchgehen, nach unten laden, aktualisieren.
@@ -99,7 +103,8 @@ Dazu: App-Daten nie löschen, App nie neu installieren.
 - Offline-Test: Flugmodus an, durch Keşfet und Cüzdan gehen, Flugmodus aus, prüfen, dass alles wiederkommt.
 - Zwischendurch (etwa nach einem Drittel und gegen Ende) Bildirimler und Mesajlar öffnen: Tester 2 (`testuser1`) folgt dir und schreibt dir. Folge ihm zurück und antworte kurz. Gruppeneinladungen von Tester 2 annehmen. Nichts davon gegenüber anderen Nutzern.
 
-### Tester 2 (yanino2): Soziales. Englisch, großes Handy. Konto hat Profil.
+### Tester 2 (yanino2): Soziales. Türkisch (in diesem Lauf; auf Englisch stürzen Suche und Bildirimler ab, bekannter Fehler), großes Handy. Konto hat Profil.
+Beginne direkt nach Regel 3.5 mit dem Folgen von Tester 1: er läuft gleichzeitig und schaut zwischendurch in Bildirimler.
 - Berechtigungen: JEDE Berechtigungsabfrage (Mitteilungen, Standort, Kamera, Mikrofon) beim ersten Mal ablehnen. Die App muss trotzdem funktionieren und erklären, warum sie die Berechtigung braucht; später in den Android-Einstellungen der App nachträglich erlauben (Befehl in Abschnitt 1) und prüfen, dass die Funktion dann geht.
 - Zuerst Regel 3.5 (Kullanım verisi paylaş aus).
 - Tester 1 folgen (Suche nach `testuser`; genau dieses Profil öffnen, keine ähnlich heißenden). Tester 1 folgt zurück, sobald er die Benachrichtigung sieht; wenn nicht, im Bericht notieren. Tester 3 hat am Anfang noch kein Profil: erst gegen Ende in der Suche nach `yaninotest3` schauen und ihm folgen, falls er dann existiert.

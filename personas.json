@@ -228,9 +228,9 @@
   {
     "id": "yanino2",
     "platform": "android",
-    "profile": "Tester 2 (Yanino): Soziales. Großes Handy, liest Englisch, lehnt beim ersten Mal jede Berechtigung ab (Mitteilungen, Standort, Kamera, Mikrofon). Konto hat ein Profil.",
+    "profile": "Tester 2 (Yanino): Soziales. Großes Handy, liest Türkisch (vorübergehend, Englisch stürzt ab), lehnt beim ersten Mal jede Berechtigung ab (Mitteilungen, Standort, Kamera, Mikrofon). Konto hat ein Profil.",
     "goal": "Tester 2 im AGENT_BRIEF.md: Tester 1 folgen, Mesajlar, Gruppe, Aile, Davet et kazan, Bildirimler, Şikayet/Engelle nur gegen Tester 1, Berechtigungen.",
-    "locale": "en-US",
+    "locale": "tr-TR",
     "geo": [52.52, 13.405],
     "max_turns": 700,
     "device": {"name": "Pixel 7 Pro, Android 14, denies permissions", "profile": "pixel_7_pro", "android_api": 34, "font_scale": 1.0, "theme": "light", "deny_permissions": true}
